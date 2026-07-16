@@ -1,0 +1,18 @@
+[package]
+name = "llm-rs"
+version = "0.1.0"
+edition = "2021"
+description = "A from-scratch decoder-only transformer inference engine in pure Rust (no external deps)."
+
+# Pure std implementation: no external crates, so it builds and runs fully offline.
+# The book (note.md) uses candle + CUDA; here every primitive is reimplemented from
+# first principles so the engine is real, runnable, and testable end-to-end on CPU.
+[dependencies]
+
+[[bin]]
+name = "llm-rs"
+path = "src/bin/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
